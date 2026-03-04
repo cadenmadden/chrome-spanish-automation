@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('word').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') searchWord();
   });
-
+  
   function searchWord() {
     const word = document.getElementById('word').value.trim();
     if (!word) return;
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const urls = [
       `https://es.wiktionary.org/wiki/${encodeURIComponent(word)}`,
       `https://www.google.es/search?tbm=isch&q=${encodeURIComponent(word)}`,
-      `https://es.forvo.com/search/${encodeURIComponent(word)}/`,
+      `https://es.forvo.com/search/${encodeURIComponent(word)}/#es`,
       `https://www.linguee.com/english-spanish/search?source=spanish&query=${encodeURIComponent(word)}`
     ];
 

@@ -5,7 +5,7 @@ chrome.runtime.onMessage.addListener((message) => {
   const urls = [
     `https://es.wiktionary.org/wiki/${encodeURIComponent(word)}`,
     `https://www.google.es/search?tbm=isch&q=${encodeURIComponent(word)}`,
-    `https://es.forvo.com/search/${encodeURIComponent(word)}/`,
+    `https://es.forvo.com/search/${encodeURIComponent(word)}/#es`,
     `https://www.linguee.com/english-spanish/search?source=spanish&query=${encodeURIComponent(word)}`
   ];
 
