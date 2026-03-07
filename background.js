@@ -11,16 +11,12 @@ chrome.runtime.onMessage.addListener((message) => {
 
   chrome.storage.local.get('searchTabIds', result => {
     const oldTabIds = result.searchTabIds || [];
-    oldTabIds.forEach(id => id && chrome.tabs.remove(id));
+    oldTabIds.forEach(id => id && chrome.tabs.remove(id).catch(() => {}));
 
-    const newTabIds = [];
-    urls.forEach((url, i) => {
-      chrome.tabs.create({ url, active: i === 0 }, tab => {
-        newTabIds[i] = tab.id;
-        if (i === urls.length - 1) {
-          chrome.storage.local.set({ searchTabIds: newTabIds });
-        }
-      });
+    Promise.all(
+      urls.map((url, i) => chrome.tabs.create({ url, active: i === 0 }))
+    ).then(tabs => {
+      chrome.storage.local.set({ searchTabIds: tabs.map(t => t.id) });
     });
   });
 });
